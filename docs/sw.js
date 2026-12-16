@@ -1,6 +1,6 @@
 // Ascend service worker: app files network-first (updates show up right away),
 // heavy assets (scan model, wasm, libraries) cache-first so the scan works offline.
-const VERSION = 'ascend-2026-12-16-1';
+const VERSION = 'ascend-2026-12-16-2';
 const CORE = ['./', 'index.html', 'app.js', 'app.css', 'extras.js', 'analysis.js', 'scanner.js', 'manifest.webmanifest',
   'vendor/preact.mjs', 'vendor/htm.mjs', 'icons/icon-180.png', 'icons/icon-192.png'];
 const HEAVY = /\/(mp|models|vendor|icons)\//;

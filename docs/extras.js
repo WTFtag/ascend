@@ -4,6 +4,11 @@ import { analyze, frontalCheck } from './analysis.js';
 import { Scanner } from './scanner.js';
 
 const KEY = 'ascend.v1';
+const DATA_VERSION = 2;
+const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+// a fresh, empty history (the prototype ships with demo history for the design preview)
+const EMPTY = () => ({ days: {}, photos: [], wLog: [], chat: [], done: {}, progN: { chin: 0, jaw: 0, cheek: 0, skin: 0, posture: 0, depuff: 0 }, selDay: 1, calSel: null, report: 'cur' });
+const EMPTY_DAY = () => ({ day: {}, water: 0, eaten: [0, 0, 0, 0], dayKey: todayKey() });
 const TRANSIENT = { wk: null, menu: false, exInfo: null, scanning: false, scanMsg: '', live: false };
 const SHAPE_LABELS = { oval: 'Овальна', square: 'Квадратна', round: 'Кругла', oblong: 'Видовжена', heart: 'Серце', diamond: 'Ромб' };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -16,8 +21,15 @@ export function mountExtras(C) {
   P.loadSaved = function () {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
-    if (saved) this.state = { ...this.state, ...saved, ...TRANSIENT };
-    else this.state = { ...this.state, ...TRANSIENT, screen: 'welcome' };
+    if (saved && saved.v === DATA_VERSION) this.state = { ...this.state, ...saved, ...TRANSIENT };
+    else if (saved) {
+      // older install: keep the person's own scans, settings and answers, drop demo history
+      const keep = {};
+      ['theme', 'goals', 'answers', 'mode', 'weight', 'kcal', 'rem', 'prog', 'shape', 'hair', 'target', 'tab', 'dseg', 'res', 'screen'].forEach((k) => { if (k in saved) keep[k] = saved[k]; });
+      if (saved.scan) { keep.scan = saved.scan; keep.firstThumb = saved.firstThumb || saved.scan.thumb; keep.scans = [{ d: saved.scan.date, v: saved.scan.score, m: saved.scan.metrics.map((x) => [x[0], x[1]]) }]; }
+      this.state = { ...this.state, ...EMPTY(), ...EMPTY_DAY(), scans: [], firstThumb: '', ...keep, ...TRANSIENT, v: DATA_VERSION };
+    } else this.state = { ...this.state, ...EMPTY(), ...EMPTY_DAY(), scans: [], firstThumb: '', ...TRANSIENT, screen: 'welcome', v: DATA_VERSION };
+    if (this.state.dayKey !== todayKey()) this.state = { ...this.state, ...EMPTY_DAY() };
     if (this.state.screen === 'scan') this.state.screen = this.state.scan ? 'main' : 'welcome';
     if (!this.state.scan && this.state.screen === 'main') this.state.screen = 'welcome';
     this.scanner = new Scanner();
@@ -25,7 +37,29 @@ export function mountExtras(C) {
   };
 
 
-  P.componentDidMount = function () { this.syncCamera(); };
+  P.componentDidMount = function () {
+    this.syncCamera();
+    // new day while the app stayed open in the background: reset daily habits, water and food
+    this.onVis = () => { if (document.visibilityState === 'visible' && this.state.dayKey !== todayKey()) this.setState({ ...EMPTY_DAY(), calSel: null }); };
+    document.addEventListener('visibilitychange', this.onVis);
+  };
+
+  // progress photo: open the camera (or gallery), keep a small copy on the phone
+  const baseAddPhoto = P.addPhoto;
+  P.addPhoto = function () {
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = 'image/*'; input.setAttribute('capture', 'user');
+    input.style.display = 'none';
+    input.onchange = async () => {
+      const f = input.files && input.files[0];
+      input.remove();
+      if (!f) return;
+      try { const c = await this.scanner.fromFile(f); baseAddPhoto.call(this, this.scanner.thumb(c, 300)); }
+      catch (e) { baseAddPhoto.call(this, ''); }
+    };
+    document.body.appendChild(input);
+    input.click();
+  };
 
   P.componentDidUpdate = function () {
     try {
@@ -36,7 +70,7 @@ export function mountExtras(C) {
     this.syncCamera();
   };
 
-  P.componentWillUnmount = function () { this.scanner.stop(); if (baseUnmount) baseUnmount.call(this); };
+  P.componentWillUnmount = function () { this.scanner.stop(); document.removeEventListener('visibilitychange', this.onVis); if (baseUnmount) baseUnmount.call(this); };
 
   P.syncCamera = function () {
     const onScan = this.state.screen === 'scan';
@@ -72,7 +106,7 @@ export function mountExtras(C) {
       await wait(900);
       const a = analyze(this.front, lm ? { lm, w: img.width, h: img.height } : null);
       const now = new Date().toISOString();
-      const scans = [...(this.state.scans || []), { d: now, v: a.score }].slice(-30);
+      const scans = [...(this.state.scans || []), { d: now, v: a.score, m: a.metrics.map((x) => [x[0], x[1]]) }].slice(-30);
       this.scanner.frozen = false;
       this.setState({
         scanning: false, scanMsg: '', scanStep: 0, screen: 'main', tab: 'results', res: 'now',

@@ -122,10 +122,10 @@ ${(v.resSegs || []).map((sg) => html`
 ${v.resProgress ? html`
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="background: ${v.th?.card}; border: 1px solid ${v.th?.line}; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8E93">Загальний бал</span><span style="font-size: 15px; font-weight: 700; color: ${v.th?.ac}">+0.6 за 6 тижнів</span></div>
-<svg width="306" height="150" viewBox="0 0 306 150" role="img" aria-label="Графік балу: 6.6, 6.8, 7.0, 7.2">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8E93">Загальний бал</span><span style="font-size: 15px; font-weight: 700; color: ${v.th?.ac}">${v.scoreTrend}</span></div>
+<svg width="306" height="150" viewBox="0 0 306 150" role="img" aria-label="Графік балу за сканами">
 <path d="M20 20 H296 M20 65 H296 M20 110 H296" stroke=${v.th?.c2} stroke-width="1"></path>
-<text x="0" y="24" fill="#8E8E93" font-size="10">7.5</text><text x="0" y="69" fill="#8E8E93" font-size="10">7.0</text><text x="0" y="114" fill="#8E8E93" font-size="10">6.5</text>
+<text x="0" y="24" fill="#8E8E93" font-size="10">${v.chartAxHi}</text><text x="0" y="69" fill="#8E8E93" font-size="10">${v.chartAxMid}</text><text x="0" y="114" fill="#8E8E93" font-size="10">${v.chartAxLo}</text>
 <polyline points=${v.chartPts} fill="none" stroke=${v.th?.ac} stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>
 ${(v.chartDots || []).map((cd) => html`
 <circle cx=${cd?.x} cy=${cd?.y} r="5" fill=${v.th?.bg} stroke=${v.th?.ac} stroke-width="2.5"></circle>
@@ -135,24 +135,22 @@ ${(v.chartDots || []).map((cd) => html`
 </svg>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-<div data-picture-slot style="aspect-ratio: 3 / 4; border-radius: 18px; background: ${v.th?.card}; display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; font-size: 12px; color: #A1A1A6">Скан 1 листопада</div>
-<div data-picture-slot style="aspect-ratio: 3 / 4; border-radius: 18px; background: ${v.th?.acSoft}; display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; font-size: 12px; color: ${v.th?.ac}">Сьогодні</div>
+<div data-picture-slot style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 18px; background: ${v.th?.card}; display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; font-size: 12px; color: #A1A1A6">
+${v.hasFirstImg ? html`<img src=${v.firstImg} alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></img>` : null}
+<span style="position: relative; padding: 3px 8px; border-radius: 8px; background: rgba(0,0,0,0.55)">${v.firstLabel}</span>
+</div>
+<div data-picture-slot style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 18px; background: ${v.th?.acSoft}; display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; font-size: 12px; color: ${v.th?.ac}">
+${v.hasLastImg ? html`<img src=${v.lastImg} alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></img>` : null}
+<span style="position: relative; padding: 3px 8px; border-radius: 8px; background: rgba(0,0,0,0.55)">${v.lastLabel}</span>
+</div>
 </div>
 <div style="background: ${v.th?.card}; border: 1px solid ${v.th?.line}; border-radius: 24px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8E93">Фото-щоденник</span><span style="font-size: 12px; color: #A1A1A6">кожні 2 дні</span></div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
-<div data-picture-slot style="aspect-ratio: 3 / 4; border-radius: 10px; background: ${v.th?.c2}; font-size: 10px; color: #A1A1A6; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box">1 гру</div>
-<div data-picture-slot style="aspect-ratio: 3 / 4; border-radius: 10px; background: ${v.th?.c2}; font-size: 10px; color: #A1A1A6; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box">3 гру</div>
-<div data-picture-slot style="aspect-ratio: 3 / 4; border-radius: 10px; background: ${v.th?.c2}; font-size: 10px; color: #A1A1A6; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box">5 гру</div>
-<div data-picture-slot style="aspect-ratio: 3 / 4; border-radius: 10px; background: ${v.th?.c2}; font-size: 10px; color: #A1A1A6; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box">7 гру</div>
-<div data-picture-slot style="aspect-ratio: 3 / 4; border-radius: 10px; background: ${v.th?.c2}; font-size: 10px; color: #A1A1A6; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box">9 гру</div>
-<div data-picture-slot style="aspect-ratio: 3 / 4; border-radius: 10px; background: ${v.th?.acSoft}; font-size: 10px; color: ${v.th?.ac}; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box">11 гру</div>
-${v.photoTaken ? html`
-<div style="aspect-ratio: 3 / 4; border-radius: 10px; background: ${v.th?.acSoft2}; border: 1.5px solid ${v.th?.ac}; font-size: 10px; color: ${v.th?.ac}; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box">13 гру збережено</div>
-` : null}
-${v.photoMissing ? html`
-<button onClick=${v.takePhoto} aria-label="Зробити фото тижня" style="aspect-ratio: 3 / 4; border-radius: 10px; border: 1.5px dashed ${v.th?.ac}; background: transparent; color: ${v.th?.ac}; font-size: 22px; padding: 0">+</button>
-` : null}
+${(v.diary || []).map((dy) => html`
+<div style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 10px; background: ${v.th?.c2}; border: 1.5px solid ${dy?.border}; font-size: 10px; color: #F5F5F7; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box">${dy?.has ? html`<img src=${dy?.img} alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></img>` : null}<span style="position: relative; padding: 1px 5px; border-radius: 6px; background: rgba(0,0,0,0.55)">${dy?.label}</span></div>
+`)}
+<button onClick=${v.takePhoto} aria-label="Зробити фото прогресу" style="aspect-ratio: 3 / 4; border-radius: 10px; border: 1.5px dashed ${v.th?.ac}; background: transparent; color: ${v.th?.ac}; font-size: 22px; padding: 0">+</button>
 </div>
 <span style="font-size: 12px; color: #8E8E93; line-height: 1.4">Фото кожні 2 дні з тим самим світлом і ракурсом. Так зміни видно краще, ніж у дзеркалі.</span>
 </div>
@@ -183,7 +181,7 @@ ${(v.report?.lines || []).map((rln) => html`
 </div>
 <span style="font-size: 11px; color: #5A5A60">Звіт складається на телефоні з твоїх даних, без інтернету.</span>
 </div>
-<div style="background: ${v.th?.c2}; border-radius: 18px; padding: 14px 16px; font-size: 13px; line-height: 1.5; color: #A1A1A6"><span style="color: #F5F5F7; font-weight: 600">Висновок: </span>шкіра дала найбільший приріст завдяки щоденному догляду. Щелепа майже не змінилась, бо вона найбільше залежить від відсотка жиру. Спробуй режим «Сушка» у вкладці «Тренер».</div>
+<div style="background: ${v.th?.c2}; border-radius: 18px; padding: 14px 16px; font-size: 13px; line-height: 1.5; color: #A1A1A6"><span style="color: #F5F5F7; font-weight: 600">Висновок: </span>${v.conclusion}</div>
 </div>
 ` : null}
 ${v.resNow ? html`
@@ -380,7 +378,7 @@ ${v.dEx ? html`
 <div class="glow" style="left: -60px; top: -80px; background: #FF8A3D"></div>
 <div style="display: flex; align-items: center; gap: 14px">
 <svg width="52" height="60" viewBox="0 0 52 60" aria-hidden="true"><path class="flame" d="M26 2 C30 14 44 20 44 38 a18 18 0 0 1 -36 0 C8 28 13 22 18 18 C18 27 22 30 26 30 C26 20 22 12 26 2 Z" fill="#FF8A3D"></path><path class="flame" d="M26 30 C29 36 34 39 34 45 a8 8 0 0 1 -16 0 C18 40 22 37 26 30 Z" fill="#FFD166"></path></svg>
-<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Inter, sans-serif; letter-spacing: -0.02em; font-size: 26px; font-weight: 800; color: #FFB067">${v.streak} днів</span><span style="font-size: 13px; color: #D9B99A">серія поспіль · рекорд 14</span></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Inter, sans-serif; letter-spacing: -0.02em; font-size: 26px; font-weight: 800; color: #FFB067">${v.streakText}</span><span style="font-size: 13px; color: #D9B99A">серія поспіль · рекорд ${v.bestStreak}</span></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
 ${(v.streakWeek || []).map((sw) => html`
@@ -397,7 +395,7 @@ ${(v.streakWeek || []).map((sw) => html`
 <div style="display: flex; align-items: center; gap: 14px">
 <svg class="bob" width="56" height="60" viewBox="0 0 56 60" aria-hidden="true"><path d="M28 3 C38 18 50 28 50 40 a22 20 0 0 1 -44 0 C6 28 18 18 28 3 Z" fill="#FF5C7A" opacity=${v.boss?.op}></path><path d="M17 34 L24 37 M39 34 L32 37" stroke="#120A0D" stroke-width="3" stroke-linecap="round"></path><circle cx="21" cy="40" r="2.6" fill="#120A0D"></circle><circle cx="35" cy="40" r="2.6" fill="#120A0D"></circle><path d="M22 49 Q28 45 34 49" stroke="#120A0D" stroke-width="2.6" fill="none" stroke-linecap="round"></path></svg>
 <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #FF8FA3">БОС ГРУДНЯ</span>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #FF8FA3">${v.boss?.title}</span>
 <span style="font-size: 22px; font-weight: 900; letter-spacing: -0.02em">${v.boss?.name}</span>
 <span style="font-size: 12px; color: #A1A1A6">${v.boss?.sub}</span>
 </div>
@@ -454,7 +452,7 @@ ${(v.exList || []).map((ex) => html`
 ${v.dCal ? html`
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="background: ${v.th?.card}; border: 1px solid ${v.th?.line}; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 600">Грудень 2026</span><span style="font-size: 12px; color: #A1A1A6">серія ${v.streak} днів</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 600">${v.calTitle}</span><span style="font-size: 12px; color: #A1A1A6">серія ${v.streakText}</span></div>
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 11px; color: #8E8E93"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
 ${(v.calCells || []).map((cc) => html`
@@ -466,7 +464,7 @@ ${(v.calCells || []).map((cc) => html`
 <div style="display: flex; gap: 14px; font-size: 11px; color: #A1A1A6; flex-wrap: wrap"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; background: ${v.th?.acSoft2}; border: 1px solid ${v.th?.ac}"></span>тренування</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #A99DFF"></span>фото</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid #F5F5F7"></span>сьогодні</span></div>
 </div>
 <div style="background: ${v.th?.card}; border: 1px solid ${v.th?.line}; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8E93">Хвилин тренувань</span><span style="font-size: 13px; color: #A1A1A6">за грудень <span style="color: ${v.th?.ac}; font-weight: 700">${v.monthMin} хв</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8E93">Хвилин тренувань</span><span style="font-size: 13px; color: #A1A1A6">за місяць <span style="color: ${v.th?.ac}; font-weight: 700">${v.monthMin} хв</span></span></div>
 <svg width="300" height="122" viewBox="0 0 300 122" role="img" aria-label="Хвилини тренувань за останні 7 днів">
 <path d="M0 100 H300" stroke=${v.th?.line} stroke-width="1"></path>
 ${(v.minBars || []).map((mb) => html`
@@ -499,14 +497,14 @@ ${(v.heat?.stats || []).map((hs) => html`
 </div>
 <div style="background: ${v.th?.card}; border: 1px solid ${v.th?.line}; border-radius: 24px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8E93">Фото кожні 2 дні</span><span style="font-size: 13px; color: ${v.photoDueColor}; font-weight: 600">${v.photoDue}</span></div>
-<span style="font-size: 13px; color: #A1A1A6; line-height: 1.5">Анфас і профіль при тому самому світлі. Ascend порівнює кожне фото з першим і показує, що змінилось.</span>
+<span style="font-size: 13px; color: #A1A1A6; line-height: 1.5">Фото анфас при тому самому світлі й ракурсі. Порівнюй з першим в Аналіз → Прогрес.</span>
 <button onClick=${v.snapPhoto} style="height: 48px; border-radius: 14px; border: 0; background: ${v.snapBg}; color: #000000; font-size: 15px; font-weight: 700">${v.snapLabel}</button>
 <div style="display: flex; flex-direction: column; gap: 8px">
 ${(v.photoChanges || []).map((pc) => html`
 <div style="display: flex; justify-content: space-between; font-size: 13px; min-height: 24px; align-items: center"><span style="color: #A1A1A6">${pc?.name}</span><span style="font-weight: 700; color: ${pc?.color}">${pc?.v}</span></div>
 `)}
 </div>
-<span style="font-size: 12px; color: #8E8E93">Порівняння: 1 грудня → ${v.lastPhoto}. Усі фото — в Аналіз → Прогрес.</span>
+<span style="font-size: 12px; color: #8E8E93">Перше фото: ${v.firstPhoto}, останнє: ${v.lastPhoto}. Усі фото — в Аналіз → Прогрес.</span>
 </div>
 <div style="background: ${v.th?.card}; border: 1px solid ${v.th?.line}; border-radius: 24px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 15px; font-weight: 600; margin-bottom: 6px">Історія</span>
@@ -766,7 +764,20 @@ class DCLogic extends PC {
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { screen: 'main', theme: 'gold', menu: false, exInfo: null, q: 0, goals: [], answers: {}, scanning: false, scanStep: 0, res: 'now', day: { 0: true, 4: true }, mode: 'cut', chat: [], weight: 75, kcal: null, eaten: [0, 0, 0, 0], water: 3, wLog: [['1 лис', 78.4], ['8 лис', 77.9], ['15 лис', 77.1], ['22 лис', 76.6], ['29 лис', 75.8], ['6 гру', 75.3]], logged: false, rem: { 5: false }, photo: false, dseg: 'ex', prog: 'jaw', allDays: false, progN: { chin: 2, jaw: 13, cheek: 0, skin: 4, posture: 6, depuff: 0 }, selDay: 14, todayDone: false, photoToday: false, calSel: 15, wk: null, report: 'dec', tab: 'results', shape: 'oval', hair: 0, target: false, done: {} };
+    this.state = { screen: 'main', theme: 'gold', menu: false, exInfo: null, q: 0, goals: [], answers: {}, scanning: false, scanStep: 0, res: 'now', day: { 0: true, 4: true }, mode: 'cut', chat: [], weight: 75, kcal: null, eaten: [0, 0, 0, 0], water: 3, ...this.demoData(), rem: { 5: false }, dseg: 'ex', prog: 'jaw', allDays: false, progN: { chin: 2, jaw: 13, cheek: 0, skin: 4, posture: 6, depuff: 0 }, selDay: 14, todayDone: false, photoToday: false, calSel: 15, wk: null, report: 'dec', tab: 'results', shape: 'oval', hair: 0, target: false, done: {} };
+  }
+  // demo history for the design preview (the real app starts empty)
+  demoData() {
+    const pad = (n) => String(n).padStart(2, '0'), now = new Date();
+    const key = (o) => { const d = new Date(now); d.setDate(d.getDate() - o); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+    const days = {};
+    for (let o = 1; o <= 40; o++) if (o !== 11 && o % 9 !== 0) days[key(o)] = { m: o === 4 ? 12 : 6, g: 'jaw', p: o % 2 === 0 };
+    const M = (a) => ['Пропорції обличчя', 'Симетрія', 'Очі і брови', 'Щелепа і підборіддя', 'Губи і ніс', 'Шкіра (приблизно)'].map((n, i) => [n, a[i]]);
+    const scans = [[42, 6.6, [7.4, 7.8, 7.1, 6.8, 7.2, 5.8]], [28, 6.8, [7.5, 7.8, 7.3, 6.9, 7.2, 6.1]], [14, 7.0, [7.6, 7.8, 7.4, 7.0, 7.3, 6.3]], [1, 7.2, [7.6, 7.8, 7.5, 7.1, 7.3, 6.4]]]
+      .map(([o, v, a]) => ({ d: key(o) + 'T12:00:00.000Z', v, m: M(a) }));
+    const photos = Object.keys(days).filter((k) => days[k].p).sort().map((d) => ({ d, t: '' }));
+    const wLog = [42, 35, 28, 21, 14, 7].map((o, i) => [key(o), [78.4, 77.9, 77.1, 76.6, 75.8, 75.3][i]]);
+    return { days, scans, photos, wLog };
   }
   componentWillUnmount() { clearTimeout(this.timer); clearInterval(this.iv); }
   fmt(sec) { return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); }
@@ -804,6 +815,12 @@ class Component extends DCLogic {
       posture: { name: 'Постава і шия', tag: 'ПОСТАВА', days: 21, accent: '#A99DFF', bg: '#1B1828', ex: [tuck, tilt, turn, ceiling, jut, down] },
       depuff: { name: 'Ранок без набряку', tag: 'НАБРЯК', days: 14, accent: '#8FE3A6', bg: '#14211A', ex: [water, down, up, cheekMassage, turn, puffs] }
     };
+  }
+  addPhoto(thumb) {
+    const d = new Date(), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const days = this.state.days || {}, e = days[k] || {};
+    const photos = (this.state.photos || []).filter((x) => x.d !== k).concat([{ d: k, t: thumb || '' }]).slice(-60);
+    this.setState({ days: { ...days, [k]: { ...e, p: true } }, photos, calSel: d.getDate() });
   }
   exercises(p) { return this.programs()[p || this.state.prog].ex; }
   tick() {
@@ -941,13 +958,44 @@ class Component extends DCLogic {
       ['daily', 'Щодня', 'M12 3 V5 M12 19 V21 M3 12 H5 M19 12 H21 M12 8 A4 4 0 1 0 12.01 8 M6 6 L7.5 7.5 M16.5 16.5 L18 18'],
       ['coach', 'Тренер', 'M4 9 V15 M7 7 V17 M17 7 V17 M20 9 V15 M7 12 H17']
     ];
-    // progress
-    const scans = [['1 лис', 6.6], ['15 лис', 6.8], ['29 лис', 7.0], ['13 гру', 7.2]];
-    const px = (i) => 40 + i * 82, py = (v) => 110 - (v - 6.5) * 90;
-    const chartPts = scans.map(([, v], i) => px(i) + ',' + py(v)).join(' ');
-    const chartDots = scans.map(([d, v], i) => ({ x: px(i), y: py(v), ty: py(v) - 12, v: v.toFixed(1), d }));
-    const deltas = [['Шкіра', 5.8, 6.4], ['Волосся', 6.3, 6.8], ['Очі і брови', 7.1, 7.5], ['Щелепа і підборіддя', 7.0, 7.1], ['Симетрія', 7.8, 7.8]]
-      .map(([name, a, b]) => { const d = b - a; return { name, from: a.toFixed(1), to: b.toFixed(1), diff: d > 0 ? '+' + d.toFixed(1) : '0.0', color: d > 0 ? this.T.ac : '#8E8E93' }; });
+    // dates + real history
+    const pad = (n) => String(n).padStart(2, '0');
+    const key = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const fromKey = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+    const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const now = new Date(), tKey = key(now);
+    const MG = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+    const MN = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+    const WD = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    const dLabel = (k) => { const d = fromKey(k); return d.getDate() + ' ' + MG[d.getMonth()]; };
+    const dShort = (k) => { const d = fromKey(k); return d.getDate() + '.' + pad(d.getMonth() + 1); };
+    const days = s.days || {};
+    const dm = (d) => (days[key(d)] || {}).m || 0;
+    const dp = (d) => !!(days[key(d)] || {}).p;
+    // progress (scans)
+    const scanList = (s.scans || []).slice(-6);
+    const sv = scanList.map((x) => x.v);
+    const sLo = sv.length ? Math.floor((Math.min(...sv) - 0.3) * 2) / 2 : 6.5, sHi = sv.length ? Math.max(sLo + 1, Math.ceil((Math.max(...sv) + 0.3) * 2) / 2) : 7.5;
+    const px = (i) => 40 + i * (240 / Math.max(1, scanList.length - 1)), py = (v) => 110 - ((v - sLo) / (sHi - sLo)) * 90;
+    const chartPts = scanList.map((x, i) => px(i).toFixed(0) + ',' + py(x.v).toFixed(0)).join(' ');
+    const chartDots = scanList.map((x, i) => ({ x: px(i).toFixed(0), y: py(x.v).toFixed(0), ty: (py(x.v) - 12).toFixed(0), v: x.v.toFixed(1), d: dShort(x.d.slice(0, 10)) }));
+    const chartAx = [sHi, (sHi + sLo) / 2, sLo].map((v) => v.toFixed(1));
+    const sFirst = scanList.length ? (s.scans || [])[0] : null, sLast = scanList.length ? scanList[scanList.length - 1] : null;
+    const scoreGain = sFirst && sLast && (s.scans || []).length > 1 ? sLast.v - sFirst.v : null;
+    const scanDays = sFirst && sLast ? Math.max(1, Math.round((new Date(sLast.d) - new Date(sFirst.d)) / 864e5)) : 0;
+    const scoreTrend = scoreGain == null ? 'потрібно 2 скани' : (scoreGain >= 0 ? '+' : '−') + Math.abs(scoreGain).toFixed(1) + ' за ' + scanDays + ' дн';
+    const mOf = (x) => Object.fromEntries((x && x.m) || []);
+    const mA = mOf(sFirst), mB = mOf(sLast);
+    const deltas = (s.scans || []).length > 1 ? Object.keys(mB).filter((k) => k in mA).map((name) => { const a = mA[name], b = mB[name], d = b - a;
+      return { name, from: a.toFixed(1), to: b.toFixed(1), diff: (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d).toFixed(1), color: d > 0 ? this.T.ac : d < 0 ? '#FF9A8B' : '#8E8E93' }; }) : [];
+    let conclusion = 'Зроби ще один скан через тиждень у тому ж світлі. Тоді тут з’явиться, що змінилось.';
+    if (deltas.length) { const by = [...deltas].sort((a, b) => parseFloat(b.to) - parseFloat(b.from) - (parseFloat(a.to) - parseFloat(a.from)));
+      const top = by[0], low = by[by.length - 1];
+      conclusion = (parseFloat(top.to) > parseFloat(top.from) ? 'найбільше покращилось: ' + top.name.toLowerCase() + ' (' + top.diff + '). ' : 'поки без помітних змін, це нормально для перших тижнів. ') + 'Найбільше уваги варто дати: ' + low.name.toLowerCase() + '.'; }
+    const photos = s.photos || [];
+    const diary = photos.slice(-7).map((ph) => ({ img: ph.t, has: !!ph.t, label: dShort(ph.d), border: ph.d === tKey ? this.T.ac : 'transparent' }));
+    const firstImg = s.firstThumb || '', lastImg = (s.scan && s.scan.thumb) || '';
+    const firstLabel = sFirst ? 'Перший скан · ' + dShort(sFirst.d.slice(0, 10)) : 'Перший скан', lastLabel = sLast ? 'Останній · ' + dShort(sLast.d.slice(0, 10)) : 'Сьогодні';
     const resSegs = [['now', 'Зараз'], ['progress', 'Прогрес']].map(([id, label]) => ({ label, bg: s.res === id ? this.T.c3 : 'transparent', color: s.res === id ? '#F5F5F7' : '#8E8E93', go: () => this.setState({ res: id }) }));
     // daily
     const dailyData = [
@@ -1013,33 +1061,45 @@ class Component extends DCLogic {
     const dayChips = Array.from({ length: P.days }, (_, i) => { const n = i + 1, done = n <= N, sel = n === s.selDay, locked = n > N + 1;
       return { n, aria: 'День ' + n + (done ? ', пройдено' : ''), border: sel ? this.T.ac : this.T.c3, bg: done ? this.T.acSoft2 : this.T.card, color: locked ? '#5A5A60' : done ? this.T.ac : '#F5F5F7', pick: () => { if (!locked) this.setState({ selDay: n }); } }; });
     const dSegs = [['ex', 'Вправи'], ['cal', 'Календар'], ['habits', 'Звички']].map(([id, label]) => ({ label, bg: s.dseg === id ? this.T.c3 : 'transparent', color: s.dseg === id ? '#F5F5F7' : '#8E8E93', go: () => this.setState({ dseg: id }) }));
-    // calendar: Dec 2026 starts on Tuesday
-    const TODAY = 15;
-    const wDays = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].concat(s.todayDone ? [TODAY] : []);
-    const pDays = [1, 3, 5, 7, 9, 11, 13].concat(s.photoToday ? [TODAY] : []);
-    let streak = 0; for (let d = s.todayDone ? TODAY : TODAY - 1; wDays.includes(d); d--) streak++;
-    const calCells = Array.from({ length: 35 }, (_, i) => { const n = i; const valid = n >= 1 && n <= 31;
-      const w = wDays.includes(n), p = pDays.includes(n), today = n === TODAY, sel = n === s.calSel, future = n > TODAY;
-      return { n: valid ? n : '', vis: valid ? 'visible' : 'hidden', aria: n + ' грудня', bg: w ? this.T.acSoft2 : 'transparent', color: future ? '#5A5A60' : w ? this.T.ac : '#F5F5F7',
+    // calendar (current month, real data)
+    const progName = (g) => (PR[g] ? PR[g].name : 'Тренування');
+    const todayDone = dm(now) > 0, photoToday = dp(now);
+    let streak = 0; for (let d = todayDone ? new Date(now) : addD(now, -1); dm(d) > 0; d = addD(d, -1)) streak++;
+    const allKeys = Object.keys(days).filter((k) => days[k].m > 0).sort();
+    let bestStreak = 0; { let run = 0, prev = null; allKeys.forEach((k) => { const d = fromKey(k); run = prev && key(addD(prev, 1)) === k ? run + 1 : 1; prev = d; bestStreak = Math.max(bestStreak, run); }); }
+    const Y = now.getFullYear(), Mo = now.getMonth(), TODAY = now.getDate(), dimN = new Date(Y, Mo + 1, 0).getDate();
+    const off = (new Date(Y, Mo, 1).getDay() + 6) % 7;
+    const calSelN = Math.min(dimN, s.calSel || TODAY);
+    const calCells = Array.from({ length: Math.ceil((off + dimN) / 7) * 7 }, (_, i) => { const n = i - off + 1; const valid = n >= 1 && n <= dimN; const d = new Date(Y, Mo, n);
+      const w = valid && dm(d) > 0, p = valid && dp(d), today = n === TODAY, sel = n === calSelN, future = n > TODAY;
+      return { n: valid ? n : '', vis: valid ? 'visible' : 'hidden', aria: n + ' ' + MG[Mo], bg: w ? this.T.acSoft2 : 'transparent', color: future ? '#5A5A60' : w ? this.T.ac : '#F5F5F7',
         border: sel ? '#A99DFF' : today ? '#F5F5F7' : 'transparent', dot: p ? '#A99DFF' : 'transparent', pick: () => { if (valid) this.setState({ calSel: n }); } }; });
-    const cd = s.calSel; const cw = wDays.includes(cd), cp = pDays.includes(cd);
+    const cdD = new Date(Y, Mo, calSelN), cE = days[key(cdD)] || {};
+    const photosSorted = photos.map((ph) => ph.d).sort();
+    const lastPhotoKey = photosSorted[photosSorted.length - 1] || null;
+    const photoDue = !lastPhotoKey || (now - fromKey(lastPhotoKey)) / 864e5 >= 1.5;
     let calText;
-    if (cd > TODAY) calText = 'Заплановано: тренування «Чітка щелепа»' + (cd % 2 === 1 ? ' і фото прогресу.' : '.');
-    else if (cd === TODAY && !cw) calText = 'Сьогодні тренування ще не зроблено.' + (cp ? ' Фото збережено.' : ' Також час для фото прогресу.');
-    else calText = (cw ? 'Тренування «Чітка щелепа», 7 вправ, 6 хв.' : 'Пропущено тренування.') + (cp ? ' Фото прогресу збережено.' : '');
-    const calSel = { title: cd + ' грудня' + (cd === TODAY ? ' · сьогодні' : ''), text: calText };
-    const pc = s.photoToday;
-    const photoChanges = [['Набряк обличчя', pc ? '−11%' : '−9%', true], ['Чіткість лінії щелепи', pc ? '+0.3' : '+0.2', true], ['Тон шкіри рівніший на', pc ? '17%' : '14%', true], ['Ширина нижньої третини', pc ? '−1.8%' : '−1.5%', true]]
+    if (calSelN > TODAY) calText = 'Заплановано: «' + P.name + '», ' + exMin + ' хв.';
+    else if (calSelN === TODAY && !cE.m) calText = 'Сьогодні тренування ще не зроблено.' + (cE.p ? ' Фото збережено.' : photoDue ? ' Також час для фото прогресу.' : '');
+    else calText = (cE.m ? 'Тренування «' + progName(cE.g) + '», ' + cE.m + ' хв.' : 'Без тренування.') + (cE.p ? ' Фото прогресу збережено.' : '');
+    const calSel = { title: calSelN + ' ' + MG[Mo] + (calSelN === TODAY ? ' · сьогодні' : ''), text: calText };
+    const calTitle = MN[Mo] + ' ' + Y;
+    const pc = photoToday;
+    const photoChanges = [['Фото прогресу', String(photos.length)], ['Перше фото', photosSorted.length ? dLabel(photosSorted[0]) : '—'],
+      ['Зміна балу за скани', scoreGain == null ? '—' : (scoreGain >= 0 ? '+' : '−') + Math.abs(scoreGain).toFixed(1)], ['Днів з тренуваннями', String(allKeys.length)]]
       .map(([name, v]) => ({ name, v, color: this.T.ac }));
-    const hDays = wDays.slice(-4).reverse();
-    const history = hDays.map((d) => { const k = wDays.indexOf(d) + 1; return { title: 'Чітка щелепа · День ' + k, date: d + ' грудня, 18:30', meta: '6 хв · 7 вправ' }; });
-    const wdn = ['Ср', 'Чт', 'Пт', 'Сб', 'Нд', 'Пн', 'Вт'];
-    const streakWeek = [9, 10, 11, 12, 13, 14, 15].map((d, i) => { const ok = wDays.includes(d); const today = d === TODAY;
-      return { d: wdn[i], bg: ok ? '#3A2414' : 'transparent', border: ok ? '#FF8A3D' : today ? '#F5F5F7' : this.T.dim, fill: ok ? '#FF8A3D' : this.T.dim, color: today ? '#F5F5F7' : '#8E8E93' }; });
-    const mins = [9, 10, 11, 12, 13, 14, 15].map((d) => (wDays.includes(d) ? (d === 11 ? 12 : 6) : 0));
-    const minBars = mins.map((m, i) => ({ h: Math.max(4, m * 7), y: 100 - Math.max(4, m * 7), x: 14 + i * 42, label: wdn[i], v: m ? m + '' : '', color: m ? this.T.ac : this.T.c3, ty: 94 - Math.max(4, m * 7) }));
+    const history = allKeys.slice(-4).reverse().map((k) => ({ title: progName(days[k].g) + ' · ' + days[k].m + ' хв', date: dLabel(k), meta: days[k].p ? 'і фото прогресу' : 'тренування' }));
+    const last7 = Array.from({ length: 7 }, (_, i) => addD(now, i - 6));
+    const streakWeek = last7.map((d, i) => { const ok = dm(d) > 0; const today = i === 6;
+      return { d: WD[d.getDay()], bg: ok ? '#3A2414' : 'transparent', border: ok ? '#FF8A3D' : today ? '#F5F5F7' : this.T.dim, fill: ok ? '#FF8A3D' : this.T.dim, color: today ? '#F5F5F7' : '#8E8E93' }; });
+    const minBars = last7.map((d, i) => { const m = dm(d), hh = Math.min(90, Math.max(4, m * 7));
+      return { h: hh, y: 100 - hh, x: 14 + i * 42, label: WD[d.getDay()], v: m ? m + '' : '', color: m ? this.T.ac : this.T.c3, ty: 94 - hh }; });
+    const monthKeys = Object.keys(days).filter((k) => k.startsWith(Y + '-' + pad(Mo + 1)));
+    const monthMin = monthKeys.reduce((a, k) => a + (days[k].m || 0), 0);
+    const mWork = monthKeys.filter((k) => days[k].m > 0).length, mPhoto = monthKeys.filter((k) => days[k].p).length;
+    const totalPhotos = Object.keys(days).filter((k) => days[k].p).length;
     // rank (за дисципліну)
-    const XP = wDays.length * 50 + pDays.length * 30 + streak * 10 + 120;
+    const XP = allKeys.length * 50 + totalPhotos * 30 + streak * 10 + (s.scans || []).length * 40;
     const RANKS = [['Новачок', 0, '#8E8E93', 'I'], ['Учень', 300, '#5AA9FF', 'II'], ['Боєць', 800, '#3DDC97', 'III'], ['Атлет', 1300, '#A78BFA', 'IV'], ['Еліта', 2000, this.T.ac, 'V'], ['Ascended', 3000, '#FF5C7A', 'VI']];
     let ri = 0; RANKS.forEach((r, i) => { if (XP >= r[1]) ri = i; });
     const rNext = RANKS[ri + 1];
@@ -1048,34 +1108,44 @@ class Component extends DCLogic {
     const rank = { name: RANKS[ri][0], upper: RANKS[ri][0].toUpperCase(), color: RANKS[ri][2], roman: RANKS[ri][3], xp: XP, pct: rPct,
       dash: (RC * rPct / 100).toFixed(1) + ' ' + RC.toFixed(1), nextText: rNext ? 'ще ' + (rNext[1] - XP) + ' до «' + rNext[0] + '»' : 'максимальний ранг' };
     const rankLadder = RANKS.map((r, i) => ({ name: r[0], roman: r[3], color: i <= ri ? r[2] : this.T.dim, bg: i === ri ? r[2] + '33' : 'transparent', text: i === ri ? r[2] : '#8E8E93', op: i <= ri + 1 ? 1 : 0.55 }));
-    // boss
-    const bMax = 1000, wDmg = wDays.length * 40, pDmg = pDays.length * 15, hDmg = s.water >= 8 ? 20 : 0;
+    // boss of the month
+    const BOSSES = ['Набряк', 'Подвійне підборіддя', 'Тьмяна шкіра', 'Сутулість'];
+    const bName = BOSSES[Mo % BOSSES.length];
+    const bMax = 1000, wDmg = mWork * 40, pDmg = mPhoto * 15, hDmg = s.water >= 8 ? 20 : 0;
     const bHp = Math.max(0, bMax - wDmg - pDmg - hDmg);
-    const boss = { name: bHp ? 'Набряк' : 'Набряк переможено', hp: bHp, max: bMax, pct: Math.round(bHp / bMax * 100), op: bHp ? 1 : 0.3,
+    const boss = { title: 'БОС: ' + MN[Mo].toUpperCase(), name: bHp ? bName : bName + ' переможено', hp: bHp, max: bMax, pct: Math.round(bHp / bMax * 100), op: bHp ? 1 : 0.3,
       sub: bHp ? 'Тренування −40 HP · фото −15 · 8 склянок води −20' : 'Нагорода: +200 XP і значок «Мисливець»',
-      left: (31 - TODAY) + ' днів до кінця місяця',
-      hits: [{ v: '−' + wDmg, label: 'тренування', color: this.T.ac }, { v: '−' + pDmg, label: 'фото', color: '#A99DFF' }, { v: hDmg ? '−' + hDmg : '0', label: 'вода сьогодні', color: '#5AA9FF' }] };
-    // heatmap: 12 тижнів з пн 28 вересня
+      left: (dimN - TODAY) + ' дн. до кінця місяця',
+      hits: [{ v: wDmg ? '−' + wDmg : '0', label: 'тренування', color: this.T.ac }, { v: pDmg ? '−' + pDmg : '0', label: 'фото', color: '#A99DFF' }, { v: hDmg ? '−' + hDmg : '0', label: 'вода сьогодні', color: '#5AA9FF' }] };
+    // heatmap: 12 weeks ending this week
+    const hStart = addD(addD(now, -((now.getDay() + 6) % 7)), -77);
     let hActive = 0, hBest = 0, hRun = 0, hMin = 0;
     const cells = [];
     for (let j = 0; j < 84; j++) {
-      let m = 0;
-      const future = j > 78;
-      if (j >= 64) { const d = j - 63; m = wDays.includes(d) ? (d === 11 ? 12 : 6) : 0; }
-      else { const v = (j * 37 + 11) % 10; m = v < (j < 28 ? 5 : 7) ? (v < 2 ? 12 : 6) : 0; }
-      if (m) { hActive++; hRun++; hMin += m; hBest = Math.max(hBest, hRun); } else if (!future && j !== 78) hRun = 0;
-      cells.push({ bg: future ? 'transparent' : m >= 12 ? this.T.ac : m ? this.T.acMid : (j < 64 && (j * 13) % 7 === 0 ? this.T.acSoft2 : this.T.c2), border: j === 78 ? '#F5F5F7' : future ? this.T.c2 : 'transparent', tip: m + ' хв' });
+      const d = addD(hStart, j), k = key(d), future = k > tKey, isToday = k === tKey, m = dm(d);
+      if (m) { hActive++; hRun++; hMin += m; hBest = Math.max(hBest, hRun); } else if (!future && !isToday) hRun = 0;
+      cells.push({ bg: future ? 'transparent' : m >= 12 ? this.T.ac : m ? this.T.acMid : this.T.c2, border: isToday ? '#F5F5F7' : future ? this.T.c2 : 'transparent', tip: dLabel(k) + ': ' + m + ' хв' });
     }
-    const heat = { cells, active: hActive, months: 'жовт · лист · груд', stats: [{ v: hActive, label: 'днів з вправами' }, { v: hBest, label: 'найдовша серія' }, { v: hMin + ' хв', label: 'всього' }] };
-    // monthly report (offline template)
-    const rep = s.report || 'dec';
-    const repSegs = [['nov', 'Листопад'], ['dec', 'Грудень']].map(([id, label]) => ({ label, bg: rep === id ? this.T.c3 : 'transparent', color: rep === id ? '#F5F5F7' : '#8E8E93', go: () => this.setState({ report: id }) }));
-    const decPct = Math.round(wDays.length / TODAY * 100);
-    const report = rep === 'nov'
-      ? { title: 'Листопад: сильний старт', stats: [{ v: '22', label: 'тренування з 30', color: this.T.ac }, { v: '9', label: 'найдовша серія', color: '#FF8A3D' }, { v: '14', label: 'фото прогресу', color: '#A99DFF' }, { v: '+0.2', label: 'загальний бал', color: '#3DDC97' }],
-          lines: [{ icon: '↑', text: 'Найбільший приріст: шкіра (+0.4). Щоденний догляд працює.', bg: '#123222', color: '#3DDC97' }, { icon: '!', text: 'Пропуски були у вихідні. Постав нагадування на суботу.', bg: '#3A2414', color: '#FF8A3D' }, { icon: '→', text: 'Фокус на грудень: щелепа і постава.', bg: this.T.acSoft, color: this.T.ac }] }
-      : { title: 'Грудень: ' + decPct + '% днів з вправами', stats: [{ v: String(wDays.length), label: 'тренувань з ' + TODAY, color: this.T.ac }, { v: String(streak), label: 'серія зараз', color: '#FF8A3D' }, { v: String(pDays.length), label: 'фото прогресу', color: '#A99DFF' }, { v: '+0.2', label: 'бал з 1 грудня', color: '#3DDC97' }],
-          lines: [{ icon: '↑', text: decPct >= 80 ? 'Дисципліна на рівні: ' + decPct + '% днів. Так тримати.' : 'Уже ' + decPct + '% днів. До кінця місяця можна вийти на 80%.', bg: '#123222', color: '#3DDC97' }, { icon: '!', text: s.todayDone ? 'Сьогодні вправи зроблено, серія росте.' : 'Сьогодні ще без вправ. 6 хвилин збережуть серію.', bg: '#3A2414', color: '#FF8A3D' }, { icon: '→', text: 'До рангу «' + (rNext ? rNext[0] : RANKS[ri][0]) + '» ' + (rNext ? 'ще ' + (rNext[1] - XP) + ' XP.' : 'вже дійшов.'), bg: this.T.acSoft, color: this.T.ac }] };
+    const hMonths = [...new Set([0, 28, 56, 83].map((j) => ['січ', 'лют', 'бер', 'квіт', 'трав', 'черв', 'лип', 'серп', 'вер', 'жовт', 'лист', 'груд'][addD(hStart, j).getMonth()]))].join(' · ');
+    const heat = { cells, active: hActive, months: hMonths, stats: [{ v: hActive, label: 'днів з вправами' }, { v: hBest, label: 'найдовша серія' }, { v: hMin + ' хв', label: 'всього' }] };
+    // monthly report (offline template, real data)
+    const rep = s.report === 'prev' ? 'prev' : 'cur';
+    const pm = new Date(Y, Mo - 1, 1);
+    const repSegs = [['prev', MN[pm.getMonth()]], ['cur', MN[Mo]]].map(([id, label]) => ({ label, bg: rep === id ? this.T.c3 : 'transparent', color: rep === id ? '#F5F5F7' : '#8E8E93', go: () => this.setState({ report: id }) }));
+    const rY = rep === 'cur' ? Y : pm.getFullYear(), rM = rep === 'cur' ? Mo : pm.getMonth();
+    const rPre = rY + '-' + pad(rM + 1), rDays = rep === 'cur' ? TODAY : new Date(rY, rM + 1, 0).getDate();
+    const rKeys = Object.keys(days).filter((k) => k.startsWith(rPre));
+    const rWork = rKeys.filter((k) => days[k].m > 0).sort(), rPhotos = rKeys.filter((k) => days[k].p).length;
+    let rBest = 0; { let run = 0, prev = null; rWork.forEach((k) => { run = prev && key(addD(fromKey(prev), 1)) === k ? run + 1 : 1; prev = k; rBest = Math.max(rBest, run); }); }
+    const rScans = (s.scans || []).filter((x) => x.d.startsWith(rPre));
+    const rGain = rScans.length > 1 ? rScans[rScans.length - 1].v - rScans[0].v : null;
+    const repPct = Math.round(rWork.length / Math.max(1, rDays) * 100);
+    const report = { title: MN[rM] + ': ' + repPct + '% днів з вправами',
+      stats: [{ v: String(rWork.length), label: 'тренувань з ' + rDays, color: this.T.ac }, { v: String(rBest), label: 'найдовша серія', color: '#FF8A3D' }, { v: String(rPhotos), label: 'фото прогресу', color: '#A99DFF' }, { v: rGain == null ? '—' : (rGain >= 0 ? '+' : '−') + Math.abs(rGain).toFixed(1), label: 'зміна балу', color: '#3DDC97' }],
+      lines: !rKeys.length && !rScans.length ? [{ icon: '→', text: 'За цей місяць ще немає даних. Почни з 6 хвилин вправ сьогодні.', bg: this.T.acSoft, color: this.T.ac }] : [
+        { icon: '↑', text: repPct >= 80 ? 'Дисципліна на рівні: ' + repPct + '% днів. Так тримати.' : 'Вправи були в ' + repPct + '% днів. Мета на місяць: 80%.', bg: '#123222', color: '#3DDC97' },
+        rep === 'cur' ? { icon: '!', text: todayDone ? 'Сьогодні вправи зроблено, серія росте.' : 'Сьогодні ще без вправ. 6 хвилин збережуть серію.', bg: '#3A2414', color: '#FF8A3D' } : { icon: '!', text: rPhotos < 10 ? 'Фото було мало (' + rPhotos + '). Фото кожні 2 дні точніше показує прогрес.' : 'Фото регулярні, так тримати.', bg: '#3A2414', color: '#FF8A3D' },
+        { icon: '→', text: rNext ? 'До рангу «' + rNext[0] + '» ще ' + (rNext[1] - XP) + ' XP.' : 'Максимальний ранг уже твій.', bg: this.T.acSoft, color: this.T.ac }] };
 
     // player
     const wk = s.wk;
@@ -1086,25 +1156,30 @@ class Component extends DCLogic {
     const paused = wk && wk.paused;
     const stepI = !wk || phase === 'ready' ? 0 : Math.min(2, Math.floor((wkEx.dur - wk.t) / (wkEx.dur / 3)));
     const wkSteps = wkEx.steps.map((text, i) => ({ n: i + 1, text, bg: i === stepI ? this.T.acSoft : 'transparent', dot: i === stepI ? this.T.ac : '#5A5A60', op: i === stepI ? 1 : 0.6 }));
-    // weight chart
-    const wLog = [...s.wLog, ...(s.logged ? [['Сьогодні', W]] : [])];
-    const wMin = Math.min(...wLog.map((x) => x[1])) - 1, wMax = Math.max(...wLog.map((x) => x[1])) + 1;
+    // weight chart (real entries [dateKey, kg])
+    const wLog = (s.wLog || []).slice(-8);
+    const wVals = wLog.map((x) => x[1]);
+    const wMin = (wVals.length ? Math.min(...wVals) : W) - 1, wMax = (wVals.length ? Math.max(...wVals) : W) + 1;
     const wx = (i) => 26 + i * (260 / Math.max(1, wLog.length - 1)), wy = (v) => 104 - ((v - wMin) / (wMax - wMin)) * 84;
     const wPts = wLog.map(([, v], i) => wx(i).toFixed(0) + ',' + wy(v).toFixed(0)).join(' ');
-    const wDots = wLog.map(([d, v], i) => ({ x: wx(i).toFixed(0), y: wy(v).toFixed(0), ty: (wy(v) - 9).toFixed(0), v: v.toFixed(1), d }));
-    const wDiff = wLog[wLog.length - 1][1] - wLog[0][1];
-    const wTrend = (wDiff > 0 ? '+' : '') + wDiff.toFixed(1) + ' кг за ' + (wLog.length - 1) + ' тиж';
+    const wDots = wLog.map(([d, v], i) => ({ x: wx(i).toFixed(0), y: wy(v).toFixed(0), ty: (wy(v) - 9).toFixed(0), v: v.toFixed(1), d: /^\d{4}-/.test(d) ? dShort(d) : d }));
+    const wDiff = wLog.length > 1 ? wLog[wLog.length - 1][1] - wLog[0][1] : 0;
+    const wSpanD = wLog.length > 1 && /^\d{4}-/.test(wLog[0][0]) ? Math.max(1, Math.round((fromKey(wLog[wLog.length - 1][0]) - fromKey(wLog[0][0])) / 864e5)) : 0;
+    const wTrend = wLog.length > 1 ? (wDiff > 0 ? '+' : '') + wDiff.toFixed(1) + ' кг за ' + wSpanD + ' дн' : 'запиши вагу кілька разів';
     const wGood = s.mode === 'bulk' ? wDiff > 0 : s.mode === 'cut' ? wDiff < 0 : Math.abs(wDiff) < 1;
+    const loggedToday = (s.wLog || []).some((x) => x[0] === tKey);
     // achievements
+    const wAll = s.wLog || [];
+    const wLost = wAll.length > 1 ? wAll[0][1] - wAll[wAll.length - 1][1] : 0;
     const achData = [
-      ['Перший скан', true, 'M11 17 L15 21 L23 13'],
-      ['3 дні поспіль', true, 'M17 9 V17 L22 20'],
-      ['7 днів поспіль', true, 'M12 22 L17 10 L22 22 M14 18 H20'],
-      ['+0.5 бала', true, 'M10 21 L15 16 L18 19 L24 12'],
-      ['30 днів поспіль', false, 'M17 9 V17 L22 20'],
-      ['Мінус 5 кг', false, 'M11 17 H23']
+      ['Перший скан', (s.scans || []).length > 0, 'M11 17 L15 21 L23 13', 'зроби скан'],
+      ['3 дні поспіль', bestStreak >= 3, 'M17 9 V17 L22 20', 'ще ' + Math.max(0, 3 - streak) + ' дн'],
+      ['7 днів поспіль', bestStreak >= 7, 'M12 22 L17 10 L22 22 M14 18 H20', 'ще ' + Math.max(0, 7 - streak) + ' дн'],
+      ['+0.5 бала', scoreGain != null && scoreGain >= 0.5, 'M10 21 L15 16 L18 19 L24 12', scoreGain == null ? 'потрібно 2 скани' : 'ще ' + Math.max(0, 0.5 - scoreGain).toFixed(1)],
+      ['30 днів поспіль', bestStreak >= 30, 'M17 9 V17 L22 20', 'ще ' + Math.max(0, 30 - streak) + ' дн'],
+      ['Мінус 5 кг', wLost >= 5, 'M11 17 H23', wAll.length > 1 ? 'ще ' + Math.max(0, 5 - wLost).toFixed(1) + ' кг' : 'запиши вагу']
     ];
-    const achievements = achData.map(([name, ok, icon]) => ({ name, icon, color: ok ? this.T.ac : '#3D3566', text: ok ? '#F5F5F7' : '#8E8E93', bg: ok ? this.T.acSoft : this.T.c2, state: ok ? 'отримано' : name === '30 днів поспіль' ? 'ще 23 дні' : 'ще 1.9 кг' }));
+    const achievements = achData.map(([name, ok, icon, left]) => ({ name, icon, color: ok ? this.T.ac : '#3D3566', text: ok ? '#F5F5F7' : '#8E8E93', bg: ok ? this.T.acSoft : this.T.c2, state: ok ? 'отримано' : left }));
     // reminders
     const remData = [['Вода', 'кожні 2 год, 9:00–21:00'], ['Ранковий догляд', 'щодня о 8:00'], ['Вечірній догляд', 'щодня о 22:00'], ['Тренування', 'пн, ср, пт о 18:00'], ['Фото прогресу', 'кожні 2 дні о 10:00'], ['Новий скан', 'раз на 2 тижні']];
     const reminders = remData.map(([name, when], i) => { const on = s.rem[i] !== false; return { name, when, on: on ? 'true' : 'false', track: on ? this.T.ac : this.T.dim, justify: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ rem: { ...s.rem, [i]: !on } }) }; });
@@ -1167,12 +1242,12 @@ class Component extends DCLogic {
       startWorkout: startWk, dayRows, streakWeek, minBars, rank, rankLadder, boss, heat, repSegs, report, th: this.T, menuOn: !!s.menu, openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
       themeCards: this.themes().map((t) => ({ name: t.name, mood: t.mood, ac: t.ac, bg: t.bg === '#000000' ? '#0B0B0C' : t.bg, card: t.ac + '22', border: t.id === this.T.id ? t.ac : '#2A2A2E', check: t.id === this.T.id ? ' · обрано' : '', pick: () => this.setState({ theme: t.id }) })),
       rescan: () => this.setState({ menu: false, screen: 'scan', scanStep: 0, scanning: false }),
-      restartAll: () => this.setState({ menu: false, screen: 'welcome', q: 0, goals: [], answers: {}, scanStep: 0, scanning: false }), monthMin: wDays.length * 6 + 6, progAccent: P.accent,
+      restartAll: () => this.setState({ menu: false, screen: 'welcome', q: 0, goals: [], answers: {}, scanStep: 0, scanning: false }), monthMin, calTitle, bestStreak, streakText: streak + ' ' + (streak % 10 === 1 && streak % 100 !== 11 ? 'день' : [2, 3, 4].includes(streak % 10) && ![12, 13, 14].includes(streak % 100) ? 'дні' : 'днів'), chartAxHi: chartAx[0], chartAxMid: chartAx[1], chartAxLo: chartAx[2], scoreTrend, conclusion, diary, firstImg, lastImg, firstLabel, lastLabel, hasFirstImg: !!firstImg, hasLastImg: !!lastImg, progAccent: P.accent,
       toggleAllDays: () => this.setState({ allDays: !s.allDays }), allDaysLabel: s.allDays ? 'Згорнути' : 'Усі ' + P.days + ' днів',
       calCells, calSel, streak, photoChanges, history,
       photoDue: pc ? 'зроблено сьогодні' : 'час для фото', photoDueColor: pc ? this.T.ac : '#FF9A8B',
-      snapLabel: pc ? 'Фото зроблено, порівняння оновлено' : 'Зробити фото (анфас і профіль)', snapBg: pc ? this.T.acDim : this.T.ac,
-      snapPhoto: () => this.setState({ photoToday: true, calSel: TODAY }), lastPhoto: pc ? '15 грудня' : '13 грудня',
+      snapLabel: pc ? 'Фото зроблено, порівняння оновлено' : 'Зробити фото прогресу', snapBg: pc ? this.T.acDim : this.T.ac,
+      snapPhoto: () => this.addPhoto(null), lastPhoto: lastPhotoKey ? dLabel(lastPhotoKey) : '—', firstPhoto: photosSorted.length ? dLabel(photosSorted[0]) : '—',
       wkOn: !!wk, wkDone: phase === 'done', wkActive: phase !== 'done', wkReady: phase === 'ready', wkRest: phase === 'rest', wkPlay: phase !== 'rest',
       wkBars, wkEx: phase === 'rest' && nextEx ? nextEx : wkEx, wkT: wk ? wk.t : 10,
       wkStep: (wk ? Math.min(wk.i + 1, EX.length) : 1) + ' з ' + EX.length,
@@ -1186,12 +1261,12 @@ class Component extends DCLogic {
       wkNext: () => this.skip(1), wkPrev: () => this.skip(-1),
       addRest: () => this.setState({ wk: { ...wk, t: wk.t + 20 } }),
       closeWorkout: () => { clearInterval(this.iv); this.setState({ wk: null }); },
-      finishWorkout: () => { clearInterval(this.iv); const first = s.selDay === N + 1; this.setState({ wk: null, progN: { ...s.progN, [s.prog]: first ? N + 1 : N }, todayDone: s.todayDone || first, selDay: first ? Math.min(P.days, s.selDay + 1) : s.selDay }); },
+      finishWorkout: () => { clearInterval(this.iv); const first = s.selDay === N + 1; const e = days[tKey] || {}; this.setState({ wk: null, progN: { ...s.progN, [s.prog]: first ? N + 1 : N }, days: { ...days, [tKey]: { ...e, m: (e.m || 0) + exMin, g: s.prog } }, selDay: first ? Math.min(P.days, s.selDay + 1) : s.selDay }); },
       progCards, progName: P.name.toUpperCase(), progDays: P.days, exCount: EX.length, exMin, exBarsCols: 'repeat(' + EX.length + ', minmax(0, 1fr))',
       wPts, wDots, wTrend, wTrendColor: wGood ? this.T.ac : '#FF9A8B',
-      logWeight: () => this.setState({ logged: !s.logged }), logLabel: s.logged ? 'Записано: ' + W + ' кг (скасувати)' : 'Записати вагу сьогодні: ' + W + ' кг',
+      logWeight: () => this.setState({ wLog: loggedToday ? (s.wLog || []).filter((x) => x[0] !== tKey) : [...(s.wLog || []), [tKey, W]] }), logLabel: loggedToday ? 'Записано сьогодні (скасувати)' : 'Записати вагу сьогодні: ' + W + ' кг',
       achievements, achDone: achData.filter((a) => a[1]).length, achTotal: achData.length, reminders,
-      photoTaken: s.photo, photoMissing: !s.photo, takePhoto: () => this.setState({ photo: true }),
+      takePhoto: () => this.addPhoto(null),
       noTarget: !s.target, hasTarget: s.target,
       upload: () => this.setState({ target: true }),
       weeks, planPct: Math.round((doneN / total) * 100), tabs
